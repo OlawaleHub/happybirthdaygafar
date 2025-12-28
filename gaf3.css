@@ -1,0 +1,100 @@
+body {
+            margin: 0;
+            background: radial-gradient(circle, #1a1a1a, #000);
+            background-image: url(./pictures/celebratory-firework-illustration-1619690.jpg);
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            background: linear-gradient(90deg, #ff007f, #00d4ff, #ff007f);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            -webkit-fill-color: transparent;
+            animation: glow 3s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        /* 3D Stage */
+        .stage {
+            width: 200px;
+            height: 250px;
+            perspective: 1500px; /* Increased perspective for 12 items */
+            margin-top: 20px;
+        }
+
+        /* The Spinner */
+        #spinner {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: rotateContinuous 25s linear infinite; /* Slower for 12 images */
+        }
+
+        #spinner:hover {
+            animation-play-state: paused;
+        }
+
+        .item {
+            position: absolute;
+            width: 180px;
+            height: 230px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s, border-color 0.3s;
+        }
+
+        .item:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px #00d4ff;
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 12 IMAGES - 30 DEGREE INCREMENTS */
+        /* translateZ(450px) pushes them further out to accommodate the extra images */
+        .item:nth-child(1)  { transform: rotateY(0deg)   translateZ(450px); }
+        .item:nth-child(2)  { transform: rotateY(30deg)  translateZ(450px); }
+        .item:nth-child(3)  { transform: rotateY(60deg)  translateZ(450px); }
+        .item:nth-child(4)  { transform: rotateY(90deg)  translateZ(450px); }
+        .item:nth-child(5)  { transform: rotateY(120deg) translateZ(450px); }
+        .item:nth-child(6)  { transform: rotateY(150deg) translateZ(450px); }
+        .item:nth-child(7)  { transform: rotateY(180deg) translateZ(450px); }
+        .item:nth-child(8)  { transform: rotateY(210deg) translateZ(450px); }
+        .item:nth-child(9)  { transform: rotateY(240deg) translateZ(450px); }
+        .item:nth-child(10) { transform: rotateY(270deg) translateZ(450px); }
+        .item:nth-child(11) { transform: rotateY(300deg) translateZ(450px); }
+        .item:nth-child(12) { transform: rotateY(330deg) translateZ(450px); }
+
+        @keyframes rotateContinuous {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        @keyframes glow {
+            to { background-position: 200%; }
+        }
+
+        .instructions  {
+            margin-top: 180px;
+            color: white;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        

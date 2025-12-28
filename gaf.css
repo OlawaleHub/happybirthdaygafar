@@ -1,0 +1,148 @@
+/* css/variables.css */
+
+:root {
+    /* Color Palette */
+    --color-primary: #FFD700;       /* Gold/Accent - for buttons, highlights */
+    --color-secondary: #008080;     /* Teal/Deep Accent - secondary buttons, borders */
+    --color-background: #121212;    /* Dark Charcoal/Near Black - for depth */
+    --color-text-light: #F0F0F0;    /* Off-White - for body text */
+    --color-text-accent: #B0C4DE;   /* Light Slate - for subtle details */
+
+    /* Typography */
+    --font-heading: 'Cinzel', serif;    /* Formal, striking font */
+    --font-body: 'Roboto', sans-serif;  /* Clean, readable font */
+    --font-size-base: 18px;
+
+    /* Spacing */
+    --spacing-unit: 1rem;
+    --border-radius: 8px;
+
+    /* Transitions */
+    --transition-speed: 0.3s;
+}
+
+/* css/style.css */
+
+@import url("variables.css");
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--font-size-base);
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-light);
+    /* background-color: var(--color-background); */
+    background-image: url(./pictures/font.jpg);
+    line-height: 1.6;
+    /* Smooth transitions for page loads managed by JS */
+    transition: opacity var(--transition-speed) ease-in-out;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+p {
+    color:#121212;
+}
+
+a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+a:hover {
+    color: var(--color-primary);
+}
+
+/* Landing Page Specific Styles */
+
+.landing-page-content {
+    /* Use Grid to center content perfectly in the viewport */
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    text-align: center;
+    
+    /* Background setup (replace 'landing-bg.jpg' with your image) */
+    background: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.7)), url('./pictures/font.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed; /* Parallax-like feel on the background */
+}
+
+.intro-section {
+    max-width: 700px;
+    padding: 2.5rem;
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent overlay for text readability */
+    background-image: url(./pictures/bg.jpg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: fadeInScale 1s ease-out; /* Add a subtle intro animation */
+}
+
+.narrative-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.teaser-text {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--color-text-accent);
+    text-decoration: double underline;
+}
+
+/* The Countdown Timer (if used) */
+#countdown-timer {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-secondary);
+}
+
+/* Global Button Style */
+.action-button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--color-background); /* Dark text on light button */
+    background-color: var(--color-primary);
+    border-radius: 50px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    transition: all var(--transition-speed) ease;
+}
+
+.action-button:hover {
+    transform: translateY(-3px) scale(1.05); /* Slight lift and scale */
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+    background-color: var(--color-secondary); /* Color change on hover */
+    color: var(--color-text-light);
+}
+
+/* Keyframe Animation */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

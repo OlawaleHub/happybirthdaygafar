@@ -1,0 +1,106 @@
+/* css/chapter-layout.css */
+
+/* Chapter Body Layout */
+.chapter-page {
+    /* Ensures minimum padding around content */
+    padding-top: 5rem; 
+    padding-bottom: 5rem;
+}
+
+.story-content {
+    /* Limit width for optimal reading experience (a classic web development pattern) */
+    max-width: 900px; 
+    margin: 0 auto;
+    padding: 0 var(--spacing-unit);
+}
+
+.story-section {
+    padding: 3rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle separator */
+    margin-bottom: 3rem;
+}
+
+/* Media (Images and Video) Styling */
+figure, video {
+    margin: 2rem 0;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    display: block; /* Ensures they take full width of container */
+}
+
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+video {
+    width: 100%;
+    height: auto;               /* preserve aspect ratio */
+    max-height: 55vh;          /* limit height relative to viewport */
+    object-fit: contain;       /* show whole frame (no cropping) */
+    display: block;
+    margin: 0 auto;
+}
+
+p {
+    color: black;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+figcaption {
+    text-align: center;
+    padding: 0.75rem;
+    font-style: italic;
+    color: var(--color-text-accent);
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Chapter Navigation */
+.chapter-header {
+    background-color: rgba(18, 18, 18, 0.95);
+    position: fixed; /* Keeps the navigation visible while scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.chapter-title {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+/* Interactive Element Styling (for the hover-reveal box) */
+.interactive-element {
+    background-color: var(--color-secondary);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    user-select: none;
+}
+.interactive-element:hover {
+    transform: scale(1.02);
+}
+.teaser, .reveal-text {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #000;
+}
+.reveal-text.hidden {
+    display: none; /* JS will toggle this class */
+    color: var(--color-text-accent);
+}
